@@ -127,8 +127,8 @@ jobs:
           build-args: |
             POSTGRES_VERSION=${{ matrix.postgres }}
             BASE_IMAGE=${{ fromJSON(needs.resolve.outputs.bases)[matrix.postgres] }}
-          cache-from: type=gha,scope=pg${{ matrix.postgres }}
-          cache-to: type=gha,mode=max,scope=pg${{ matrix.postgres }}
+          # No cache: the `apt-get upgrade` layer is keyed on the base digest, so
+          # an unchanged base would be scanned with weeks-old packages.
 
       - name: Vulnerability report (all findings)
         id: report
@@ -191,7 +191,6 @@ jobs:
           build-args: |
             POSTGRES_VERSION=${{ matrix.postgres }}
             BASE_IMAGE=${{ fromJSON(needs.resolve.outputs.bases)[matrix.postgres] }}
-          cache-from: type=gha,scope=pg${{ matrix.postgres }}
 
   restore:
     # The WAL-G round trip (archive, backup, restore + replay) for every major
