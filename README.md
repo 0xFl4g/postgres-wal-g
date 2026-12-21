@@ -21,7 +21,7 @@ docker pull ghcr.io/0xfl4g/postgres-wal-g:18
 
 Release tags are rebuilt weekly from the newest release, so they pick up upstream postgres minor releases and Debian security fixes. The digest behind a tag changes on each rebuild; pin the digest if you need a fixed image.
 
-Supported postgres majors: 14, 15, 16, 17, 18. Multi-arch: `linux/amd64`, `linux/arm64` (CI restore-tests amd64 only; arm64 is built and published but not restore-tested). Majors follow upstream support: 14 is dropped after its final upstream release (2026-11-12); a new major is added once upstream publishes its image.
+Supported postgres majors: 15, 16, 17, 18. Multi-arch: `linux/amd64`, `linux/arm64` (CI restore-tests amd64 only; arm64 is built and published but not restore-tested). Majors follow upstream support: 14 was dropped after its final upstream release (2026-11-12) and its existing `:14*` tags are no longer rebuilt; a new major is added once upstream publishes its image.
 
 ## Verifying images
 
@@ -60,7 +60,7 @@ services:
       # ...or use the Docker-secrets convention (see "Secrets" below)
     volumes:
       # pg18+: mount /var/lib/postgresql (data lives in 18/docker below it).
-      # pg14–17: mount /var/lib/postgresql/data instead.
+      # pg15–17: mount /var/lib/postgresql/data instead.
       - postgres_data:/var/lib/postgresql
       - ./postgresql.conf:/etc/postgresql/postgresql.conf:ro
     command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
@@ -190,7 +190,7 @@ Run it as `postgres`, not root: on pg18 a root-run fetch creates the parent `18/
 | `wal-g/wal-g` upstream | Ships the binary only, no postgres-bundled image | [github.com/wal-g/wal-g](https://github.com/wal-g/wal-g) |
 | `koehn/postgres-wal-g` | PG17 default, single maintainer, alpine-based | [git.koehn.com](https://git.koehn.com/docker/postgres-wal-g) |
 | `zalando/spilo` | Full HA stack (Patroni + WAL-G/WAL-E), Debian-based, heavy | [github.com/zalando/spilo](https://github.com/zalando/spilo) |
-| **this repo** | PG14–18, multi-arch, simple `_FILE` secret support | here |
+| **this repo** | PG15–18, multi-arch, simple `_FILE` secret support | here |
 
 If you want HA postgres with automatic failover, use Spilo. If you want a single-instance postgres + S3 backup that fits in a `docker compose up`, use this.
 

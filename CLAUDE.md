@@ -17,7 +17,7 @@ uvx zizmor .
 ./test/action_refs.sh   # every uses: ref exists upstream (needs gh auth)
 ```
 
-CI (`test.yml`) additionally does a full round-trip for pg14–18 against versitygw (MinIO's
+CI (`test.yml`) additionally does a full round-trip for pg15–18 against versitygw (MinIO's
 images were withdrawn): WAL archiving, backup-push, then restore into a fresh container
 with WAL replay. Credentials are passed only via `_FILE`, so it also covers the `wal-g` wrapper.
 
@@ -52,7 +52,7 @@ with WAL replay. Credentials are passed only via `_FILE`, so it also covers the 
   fixable upstream: reported, not gating. The gate is a `jq` allowlist (`artifact.type == "deb"`)
   over Grype's JSON, inline in the workflow — no repo config file, because scheduled rebuilds
   check out older tags. Release rebuilds upload SARIF as `grype-pgN-release`, main as `grype-pgN`.
-- Ruleset on `main`: PR + 15 required checks (`scan pg14–18`, `integration (pg14–18)`, `actionlint`,
+- Ruleset on `main`: PR + 13 required checks (`scan pg15–18`, `integration (pg15–18)`, `actionlint`,
   `zizmor`, `hadolint`, `shellcheck`, `entrypoint-tests`); admin bypass. **Renaming a job means
   updating the ruleset**, or every PR (and Renovate automerge) waits forever. No path filters on
   `pull_request`. Ruleset on `v*` tags: no update/delete.
@@ -60,9 +60,9 @@ with WAL replay. Credentials are passed only via `_FILE`, so it also covers the 
   action bumps don't automerge). The `restore` job's `./` call carries a zizmor ignore because actionlint 1.7.12 rejects `$/`.
   `test/action_refs.sh` (run in lint.yml) fails if any `uses:` ref doesn't exist upstream. `security.yml` = gitleaks (full history, weekly). Renovate: `minimumReleaseAge`
   3 days, automerge minor/patch, postgres majors arrive as a manual PR (pure-major tags only).
-- PG14 final upstream release 2026-11-12: drop it from both matrices (and the major list in
-  `resolve`'s loop in build.yml, the "keep in sync" list; same for adding a new major) in the next release after,
-  **and remove `scan pg14` / `integration (pg14)` from the `main` ruleset's required checks** —
+- Dropping a major: remove it from both matrices (and the major list in
+  `resolve`'s loop in build.yml, the "keep in sync" list; same for adding a new major)
+  **and remove its `scan pgN` / `integration (pgN)` from the `main` ruleset's required checks** —
   a required check that never reports blocks every PR, including Renovate automerges.
 
 ## Releases

@@ -10,8 +10,8 @@ Debian base image belong upstream; the weekly rebuild picks up their fixes.
 
 ## Supported versions
 
-The latest release, for each postgres major in the build matrix (currently 14–18). 14 is supported
-until its final upstream release on 2026-11-12.
+The latest release, for each postgres major in the build matrix (currently 15–18). Support
+for 14 ended after its final upstream release on 2026-11-12.
 
 ## What CI enforces
 
