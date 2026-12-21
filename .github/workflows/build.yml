@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     outputs:
-      # JSON map {"14": "postgres:14@sha256:...", ...}; consumers index it by
+      # JSON map {"15": "postgres:15@sha256:...", ...}; consumers index it by
       # matrix.postgres (a matrix job can't expose per-leg outputs directly).
       bases: ${{ steps.resolve.outputs.bases }}
     steps:
@@ -58,7 +58,7 @@ jobs:
         run: |
           # Keep this list in sync with the matrices below.
           bases='{}'
-          for pg in 14 15 16 17 18; do
+          for pg in 15 16 17 18; do
             digest="$(docker buildx imagetools inspect "postgres:${pg}" --format '{{.Manifest.Digest}}')"
             if ! printf '%s' "$digest" | grep -qE '^sha256:[0-9a-f]{64}$'; then
               echo "Bad digest for postgres:${pg}: '$digest'" >&2
@@ -81,7 +81,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        postgres: ['14', '15', '16', '17', '18']
+        postgres: ['15', '16', '17', '18']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -220,7 +220,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        postgres: ['14', '15', '16', '17', '18']
+        postgres: ['15', '16', '17', '18']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
